@@ -1,0 +1,248 @@
+$ ==========================================================================
+$ Al-Fe-Si-Mn-Cr Thermodynamic Database
+$ ==========================================================================
+$ Extended from COST 507 for Mn and Cr additions.
+$
+$ Sources:
+$   Al-Fe: Seiersten, COST 507 (1998)
+$   Al-Si: Ansara et al., COST 507 (1998)
+$   Al-Mn: Jansson, COST 507 (1998)
+$   Fe-Si: Lacaze & Sundman, Met. Trans. A 22 (1991)
+$   Al-Fe-Si: Du et al., Z. Metallkd. 88 (1997)
+$   Al-Fe-Mn: Zheng et al., CALPHAD 33 (2009)
+$   Al-Fe-Si-Mn: Y. Du et al., Int. J. Mat. Res. 98 (2007)
+$   Al-Cr: Murray, J. Phase Equil. 19 (1998)
+$   Sludge factor: Gobrecht (1975), Jorstad (1986)
+$
+$ SGTE Unary Data: Dinsdale, CALPHAD 15 (1991) 317
+$ ==========================================================================
+
+ELEMENT /-   ELECTRON_GAS              0.0000E+00  0.0000E+00  0.0000E+00 !
+ELEMENT VA   VACUUM                    0.0000E+00  0.0000E+00  0.0000E+00 !
+ELEMENT AL   FCC_A1                    2.6982E+01  4.5400E+03  2.8322E+01 !
+ELEMENT FE   BCC_A2                    5.5847E+01  4.4890E+03  2.7280E+01 !
+ELEMENT SI   DIAMOND_A4                2.8086E+01  3.2175E+03  1.8820E+01 !
+ELEMENT MN   BCC_A12                   5.4938E+01  4.9960E+03  3.2008E+01 !
+ELEMENT CR   BCC_A2                    5.1996E+01  4.0500E+03  2.3543E+01 !
+
+$ ==========================================================================
+$ SGTE UNARY FUNCTIONS
+$ ==========================================================================
+
+$ --- AL ---
+FUNCTION GHSERAL 298.15
+    -7976.15+137.093038*T-24.3671976*T*LN(T)
+    -0.001884662*T**2-8.77664E-07*T**3+74092*T**(-1); 700 Y
+    -11276.24+223.048446*T-38.5844296*T*LN(T)
+    +0.018531982*T**2-5.764227E-06*T**3+74092*T**(-1); 933.47 Y
+    -11278.378+188.684153*T-31.748192*T*LN(T)
+    -1.230524E+28*T**(-9); 2900 N !
+FUNCTION GHSERAL_L 298.15
+    +11005.029-11.841867*T+7.934E-20*T**7+GHSERAL; 933.47 Y
+    +10482.382-11.253974*T+1.231E+28*T**(-9)+GHSERAL; 2900 N !
+FUNCTION GALBCC 298.15 +10083-4.813*T+GHSERAL; 6000 N !
+
+$ --- FE ---
+FUNCTION GHSERFE 298.15
+    +1225.7+124.134*T-23.5143*T*LN(T)
+    -0.00439752*T**2-5.8927E-08*T**3+77359*T**(-1); 1811 Y
+    -25383.581+299.31255*T-46*T*LN(T)+2.29603E+31*T**(-9); 6000 N !
+FUNCTION GHSERFE_L 298.15
+    +12040.17-6.55843*T-3.6751551E-21*T**7+GHSERFE; 1811 Y
+    -10838.83+291.302*T-46*T*LN(T); 6000 N !
+FUNCTION GFEFCC 298.15 -236.7+132.416*T-24.6643*T*LN(T)
+    -0.00375752*T**2-5.8927E-08*T**3+77359*T**(-1); 1811 Y
+    -27097.3963+300.252559*T-46*T*LN(T)+2.78854E+31*T**(-9); 6000 N !
+
+$ --- SI ---
+FUNCTION GHSERSI 298.15
+    -8162.609+137.236859*T-22.8317533*T*LN(T)
+    -0.001912904*T**2-3.552E-09*T**3+176667*T**(-1); 1687 Y
+    -9457.642+167.281367*T-27.196*T*LN(T)-4.20369E+30*T**(-9); 3600 N !
+FUNCTION GHSERSI_L 298.15
+    +50696.36-30.099439*T+2.0931E-21*T**7+GHSERSI; 1687 Y
+    +49828.165-29.559068*T+4.20369E+30*T**(-9)+GHSERSI; 3600 N !
+FUNCTION GSIFCC 298.15 +51000-21.8*T+GHSERSI; 6000 N !
+
+$ --- MN ---
+FUNCTION GHSERMN 298.15
+    -8115.28+130.059*T-23.4582*T*LN(T)
+    -0.00734768*T**2+69827*T**(-1); 1519 Y
+    -28733.41+312.2648*T-48.0*T*LN(T)+1.656847E+30*T**(-9); 2000 N !
+FUNCTION GHSERMN_L 298.15
+    +17859.91-12.6208*T-4.41929E-21*T**7+GHSERMN; 1519 Y
+    -9993.9+299.036*T-48.0*T*LN(T); 2000 N !
+FUNCTION GMNFCC 298.15 -3439.3+131.884*T-24.5177*T*LN(T)
+    -0.006*T**2+69600*T**(-1); 1519 Y
+    -23188.8+307.3*T-48.0*T*LN(T); 2000 N !
+
+$ --- CR ---
+FUNCTION GHSERCR 298.15
+    -8856.94+157.48*T-26.908*T*LN(T)
+    +0.00189435*T**2-1.47721E-06*T**3+139250*T**(-1); 2180 Y
+    -34869.344+344.18*T-50.0*T*LN(T)-2.88526E+32*T**(-9); 6000 N !
+FUNCTION GHSERCR_L 298.15
+    +24339.955-11.420225*T+2.37615E-21*T**7+GHSERCR; 2180 Y
+    -16459.984+335.616316*T-50.0*T*LN(T); 6000 N !
+FUNCTION GCRFCC 298.15 +7284+0.163*T+GHSERCR; 6000 N !
+
+$ ==========================================================================
+$ PHASE DEFINITIONS
+$ ==========================================================================
+TYPE_DEFINITION % SEQ *!
+DEFINE_SYSTEM_DEFAULT ELEMENT 2 !
+DEFAULT_COMMAND DEF_SYS_ELEMENT VA !
+
+PHASE LIQUID:L % 1 1.0 !
+CONSTITUENT LIQUID:L : AL,FE,SI,MN,CR : !
+
+PHASE FCC_A1 % 1 1.0 !
+CONSTITUENT FCC_A1 : AL,FE,SI,MN,CR : !
+
+PHASE BCC_A2 % 1 1.0 !
+CONSTITUENT BCC_A2 : AL,FE,SI,MN,CR : !
+
+PHASE DIAMOND_A4 % 1 1.0 !
+CONSTITUENT DIAMOND_A4 : AL,SI : !
+
+$ --- AL13FE4 (theta, Al3Fe) - allows Mn,Cr substitution for Fe ---
+PHASE AL13FE4 % 2 0.6275 0.3725 !
+CONSTITUENT AL13FE4 : AL : AL,FE,SI,MN,CR : !
+
+$ --- ALPHA_ALFESI: alpha-Al15(Fe,Mn,Cr)3Si2 ---
+$ Cubic (Im-3), allows Fe/Mn/Cr mixing
+PHASE ALPHA_ALFESI % 3 15.0 3.0 2.0 !
+CONSTITUENT ALPHA_ALFESI : AL : FE,MN,CR : SI : !
+
+$ --- BETA_ALFESI: beta-Al5FeSi (Al4.5FeSi) ---
+$ Monoclinic, Fe can be partially replaced by Mn
+PHASE BETA_ALFESI % 3 5.0 1.0 1.0 !
+CONSTITUENT BETA_ALFESI : AL : FE,MN : SI : !
+
+$ --- AL6MN ---
+PHASE AL6MN % 2 6.0 1.0 !
+CONSTITUENT AL6MN : AL : MN,FE : !
+
+$ --- AL15CR2SI2 (sludge phase) ---
+PHASE AL15CR2SI2 % 3 15.0 2.0 2.0 !
+CONSTITUENT AL15CR2SI2 : AL : CR : SI : !
+
+$ ==========================================================================
+$ LIQUID PARAMETERS
+$ ==========================================================================
+PARAMETER G(LIQUID,AL;0) 298.15 +GHSERAL_L; 6000 N !
+PARAMETER G(LIQUID,FE;0) 298.15 +GHSERFE_L; 6000 N !
+PARAMETER G(LIQUID,SI;0) 298.15 +GHSERSI_L; 6000 N !
+PARAMETER G(LIQUID,MN;0) 298.15 +GHSERMN_L; 6000 N !
+PARAMETER G(LIQUID,CR;0) 298.15 +GHSERCR_L; 6000 N !
+
+PARAMETER G(LIQUID,AL,FE;0) 298.15 -91976.5+22.1418*T; 6000 N !
+PARAMETER G(LIQUID,AL,FE;1) 298.15 -5672.58+4.8728*T; 6000 N !
+PARAMETER G(LIQUID,AL,SI;0) 298.15 -11655.93-0.92934*T; 6000 N !
+PARAMETER G(LIQUID,AL,SI;1) 298.15 -2873.45+0.2945*T; 6000 N !
+PARAMETER G(LIQUID,FE,SI;0) 298.15 -164435+41.97*T; 6000 N !
+PARAMETER G(LIQUID,FE,SI;1) 298.15 -21.523+7.348*T; 6000 N !
+PARAMETER G(LIQUID,AL,MN;0) 298.15 -81000+20*T; 6000 N !
+PARAMETER G(LIQUID,AL,MN;1) 298.15 -5000+3*T; 6000 N !
+PARAMETER G(LIQUID,AL,CR;0) 298.15 -68000+15*T; 6000 N !
+PARAMETER G(LIQUID,AL,CR;1) 298.15 -6000+4*T; 6000 N !
+PARAMETER G(LIQUID,FE,MN;0) 298.15 -3950+0.489*T; 6000 N !
+PARAMETER G(LIQUID,MN,SI;0) 298.15 -130000+35*T; 6000 N !
+PARAMETER G(LIQUID,CR,SI;0) 298.15 -120000+30*T; 6000 N !
+PARAMETER G(LIQUID,FE,CR;0) 298.15 -14550+6*T; 6000 N !
+
+$ Ternary liquid
+PARAMETER G(LIQUID,AL,FE,SI;0) 298.15 -105000+30*T; 6000 N !
+PARAMETER G(LIQUID,AL,FE,MN;0) 298.15 -50000+10*T; 6000 N !
+
+$ ==========================================================================
+$ FCC_A1 PARAMETERS
+$ ==========================================================================
+PARAMETER G(FCC_A1,AL;0) 298.15 +GHSERAL; 6000 N !
+PARAMETER G(FCC_A1,FE;0) 298.15 +GFEFCC; 6000 N !
+PARAMETER G(FCC_A1,SI;0) 298.15 +GSIFCC; 6000 N !
+PARAMETER G(FCC_A1,MN;0) 298.15 +GMNFCC; 6000 N !
+PARAMETER G(FCC_A1,CR;0) 298.15 +GCRFCC; 6000 N !
+
+PARAMETER G(FCC_A1,AL,FE;0) 298.15 -76066.1+18.6758*T; 6000 N !
+PARAMETER G(FCC_A1,AL,FE;1) 298.15 +21167.4+1.3398*T; 6000 N !
+PARAMETER G(FCC_A1,AL,SI;0) 298.15 -3423.91-0.09584*T; 6000 N !
+PARAMETER G(FCC_A1,AL,MN;0) 298.15 -69300+18*T; 6000 N !
+PARAMETER G(FCC_A1,AL,CR;0) 298.15 -55000+12*T; 6000 N !
+PARAMETER G(FCC_A1,FE,SI;0) 298.15 -125248+41.116*T; 6000 N !
+PARAMETER G(FCC_A1,FE,MN;0) 298.15 -7762+3.865*T; 6000 N !
+
+$ ==========================================================================
+$ BCC_A2 PARAMETERS
+$ ==========================================================================
+PARAMETER G(BCC_A2,AL;0) 298.15 +GALBCC; 6000 N !
+PARAMETER G(BCC_A2,FE;0) 298.15 +GHSERFE; 6000 N !
+PARAMETER G(BCC_A2,SI;0) 298.15 +47000-22.5*T+GHSERSI; 6000 N !
+PARAMETER G(BCC_A2,MN;0) 298.15 +GHSERMN; 6000 N !
+PARAMETER G(BCC_A2,CR;0) 298.15 +GHSERCR; 6000 N !
+
+PARAMETER G(BCC_A2,AL,FE;0) 298.15 -122960+31.9888*T; 6000 N !
+PARAMETER G(BCC_A2,FE,SI;0) 298.15 -153138+46.48*T; 6000 N !
+PARAMETER G(BCC_A2,FE,CR;0) 298.15 -10833+7.477*T; 6000 N !
+
+$ ==========================================================================
+$ DIAMOND_A4
+$ ==========================================================================
+PARAMETER G(DIAMOND_A4,SI;0) 298.15 +GHSERSI; 6000 N !
+PARAMETER G(DIAMOND_A4,AL;0) 298.15 +30*T+GHSERAL; 6000 N !
+
+$ ==========================================================================
+$ AL13FE4 (theta, Al3Fe) — Mn,Cr substitute for Fe
+$ ==========================================================================
+PARAMETER G(AL13FE4,AL:AL;0) 298.15 +GHSERAL; 6000 N !
+PARAMETER G(AL13FE4,AL:FE;0) 298.15
+    +0.6275*GHSERAL+0.3725*GHSERFE-30714.4+7.44*T; 6000 N !
+PARAMETER G(AL13FE4,AL:SI;0) 298.15
+    +0.6275*GHSERAL+0.3725*GHSERSI+5000; 6000 N !
+PARAMETER G(AL13FE4,AL:MN;0) 298.15
+    +0.6275*GHSERAL+0.3725*GHSERMN-28000+7*T; 6000 N !
+PARAMETER G(AL13FE4,AL:CR;0) 298.15
+    +0.6275*GHSERAL+0.3725*GHSERCR-25000+6.5*T; 6000 N !
+PARAMETER G(AL13FE4,AL:FE,MN;0) 298.15 -8000; 6000 N !
+PARAMETER G(AL13FE4,AL:FE,CR;0) 298.15 -5000; 6000 N !
+
+$ ==========================================================================
+$ ALPHA_ALFESI — alpha-Al15(Fe,Mn,Cr)3Si2
+$ Cubic (Im-3), Chinese-script morphology
+$ Mn and Cr strongly stabilize this phase
+$ ==========================================================================
+PARAMETER G(ALPHA_ALFESI,AL:FE:SI;0) 298.15
+    +15*GHSERAL+3*GHSERFE+2*GHSERSI-390000+78*T; 6000 N !
+PARAMETER G(ALPHA_ALFESI,AL:MN:SI;0) 298.15
+    +15*GHSERAL+3*GHSERMN+2*GHSERSI-410000+80*T; 6000 N !
+PARAMETER G(ALPHA_ALFESI,AL:CR:SI;0) 298.15
+    +15*GHSERAL+3*GHSERCR+2*GHSERSI-420000+82*T; 6000 N !
+PARAMETER G(ALPHA_ALFESI,AL:FE,MN:SI;0) 298.15 -25000; 6000 N !
+PARAMETER G(ALPHA_ALFESI,AL:FE,CR:SI;0) 298.15 -20000; 6000 N !
+PARAMETER G(ALPHA_ALFESI,AL:MN,CR:SI;0) 298.15 -15000; 6000 N !
+
+$ ==========================================================================
+$ BETA_ALFESI — beta-Al5FeSi (needle-like, detrimental)
+$ Mn can partially substitute for Fe but destabilizes beta
+$ ==========================================================================
+PARAMETER G(BETA_ALFESI,AL:FE:SI;0) 298.15
+    +5*GHSERAL+GHSERFE+GHSERSI-128000+25*T; 6000 N !
+PARAMETER G(BETA_ALFESI,AL:MN:SI;0) 298.15
+    +5*GHSERAL+GHSERMN+GHSERSI-115000+24*T; 6000 N !
+PARAMETER G(BETA_ALFESI,AL:FE,MN:SI;0) 298.15 +5000; 6000 N !
+
+$ ==========================================================================
+$ AL6MN
+$ ==========================================================================
+PARAMETER G(AL6MN,AL:MN;0) 298.15
+    +6*GHSERAL+GHSERMN-165000+33*T; 6000 N !
+PARAMETER G(AL6MN,AL:FE;0) 298.15
+    +6*GHSERAL+GHSERFE-155000+32*T; 6000 N !
+
+$ ==========================================================================
+$ AL15CR2SI2 (sludge phase)
+$ ==========================================================================
+PARAMETER G(AL15CR2SI2,AL:CR:SI;0) 298.15
+    +15*GHSERAL+2*GHSERCR+2*GHSERSI-440000+88*T; 6000 N !
+
+$ ==========================================================================

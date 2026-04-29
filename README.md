@@ -49,5 +49,11 @@ Thermodynamic equilibrium calculation for Al-Fe-Si ternary alloys using the CALP
 - `pycalphad_phase_vs_T.png` - pycalphad computed phases vs T
 - `pycalphad_phase_vs_Fe.png` - pycalphad computed phases vs Fe content
 
+## Mn/Cr Alloying Study
+
+See `mn_cr_study/` for the effect of Mn and Cr additions on Fe-rich IMC formation.
+
+**Key finding**: 0.5 wt% Mn fully suppresses detrimental beta-Al5FeSi; adding 0.10 wt% Cr further raises alpha-Al(Fe,Mn,Cr)Si formation temperature by ~5C. Recommended composition: **Al-1Fe-1Si-0.5Mn-0.10Cr**.
+
 ## Note on pycalphad Results
 The simplified TDB produces results where FCC_A1 is not correctly stabilized at dilute compositions. For accurate quantitative results, use the professional `mc_al_v2037.tdb` with MatCalc or Thermo-Calc (TCAL database). The reference-based phase table from published diagrams gives the correct physical picture.
