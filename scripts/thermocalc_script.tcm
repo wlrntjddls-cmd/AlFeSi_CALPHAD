@@ -1,0 +1,95 @@
+@@ Thermo-Calc Macro Script for Al-Fe-Si Equilibrium Calculation
+@@ Al-1Fe-1Si (wt%), cooling from 1000C to 400C
+@@ Database: TCAL (Thermo-Calc Aluminum Database) or COST 507
+
+@@ ============================================================
+@@ 1. DATABASE SETUP
+@@ ============================================================
+go data
+switch TCAL8
+def-sys AL FE SI
+rej phase *
+rest phase LIQUID FCC_A1 BCC_A2 DIAMOND_A4 AL13FE4 AL5FE2
+rest phase AL8FE2SI AL9FE2SI2
+get
+
+@@ ============================================================
+@@ 2. SINGLE POINT EQUILIBRIUM (Al-1Fe-1Si at 600C)
+@@ ============================================================
+go poly
+set-cond
+  P = 101325
+  T = 873.15
+  N = 1
+  W(FE) = 0.01
+  W(SI) = 0.01
+set-all-start Y
+compute-eq
+list-eq * *
+
+@@ ============================================================
+@@ 3. STEPPING: Phase fractions vs Temperature
+@@ ============================================================
+go poly
+set-cond
+  P = 101325
+  N = 1
+  W(FE) = 0.01
+  W(SI) = 0.01
+set-all-start Y
+
+@@ Step temperature from 1273K (1000C) to 673K (400C)
+step T 673.15 1273.15 1
+
+@@ ============================================================
+@@ 4. PLOT: Phase fractions vs Temperature
+@@ ============================================================
+go post
+set-plot-format
+  x-axis T-273.15
+  y-axis NP(*)
+enter-sym table
+plot
+
+@@ ============================================================
+@@ 5. MAP: Fe variation at fixed Si=1wt%
+@@ ============================================================
+go poly
+set-cond
+  P = 101325
+  N = 1
+  W(SI) = 0.01
+
+@@ Step Fe from 0 to 5 wt% at T=500C
+set-cond T = 773.15
+step W(FE) 0.001 0.05 0.002
+
+@@ Plot
+go post
+set-plot-format
+  x-axis W(FE)*100
+  y-axis NP(*)
+enter-sym table
+plot
+
+@@ ============================================================
+@@ 6. PROPERTY DIAGRAM (phase map)
+@@ ============================================================
+go poly
+set-cond
+  P = 101325
+  N = 1
+  W(SI) = 0.01
+  W(FE) = 0.01
+
+@@ Map calculation: T vs W(FE)
+map T 673.15 1273.15 W(FE) 0.001 0.05
+
+go post
+set-plot-format
+  x-axis W(FE)*100
+  y-axis T-273.15
+enter-sym phase-region
+plot
+
+@@ END

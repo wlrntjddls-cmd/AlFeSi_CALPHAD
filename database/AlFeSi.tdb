@@ -1,0 +1,240 @@
+$ ==========================================================================
+$ Al-Fe-Si Thermodynamic Database for CALPHAD Calculations
+$ ==========================================================================
+$ Based on:
+$   Al-Fe: M. Seiersten (COST 507, 1998)
+$   Al-Si: I. Ansara, A.T. Dinsdale, M.H. Rand (COST 507, 1998)
+$   Fe-Si: D. Lacaze, B. Sundman (Met. Trans. A, 1991)
+$   Al-Fe-Si: Y. Du et al. (Z. Metallkd., 1997)
+$             N. Krendelsberger et al. (Met. Mat. Trans. A, 2007)
+$
+$ Unary data from SGTE (Dinsdale, 1991)
+$ ==========================================================================
+
+ELEMENT /-   ELECTRON_GAS              0.0000E+00  0.0000E+00  0.0000E+00 !
+ELEMENT VA   VACUUM                    0.0000E+00  0.0000E+00  0.0000E+00 !
+ELEMENT AL   FCC_A1                    2.6982E+01  4.5400E+03  2.8322E+01 !
+ELEMENT FE   BCC_A2                    5.5847E+01  4.4890E+03  2.7280E+01 !
+ELEMENT SI   DIAMOND_A4                2.8086E+01  3.2175E+03  1.8820E+01 !
+
+$ ==========================================================================
+$ FUNCTIONS - SGTE Unary Data (Dinsdale 1991, updated)
+$ ==========================================================================
+
+$ --- AL ---
+FUNCTION GHSERAL 298.15
+    -7976.15+137.093038*T-24.3671976*T*LN(T)
+    -0.001884662*T**2-8.77664E-07*T**3+74092*T**(-1); 700 Y
+    -11276.24+223.048446*T-38.5844296*T*LN(T)
+    +0.018531982*T**2-5.764227E-06*T**3+74092*T**(-1); 933.47 Y
+    -11278.378+188.684153*T-31.748192*T*LN(T)
+    -1.230524E+28*T**(-9); 2900 N !
+
+FUNCTION GHSERAL_L 298.15
+    +11005.029-11.841867*T+7.934E-20*T**7+GHSERAL; 933.47 Y
+    +10482.382-11.253974*T+1.231E+28*T**(-9)+GHSERAL; 2900 N !
+
+FUNCTION GALBCC 298.15 +10083-4.813*T+GHSERAL; 6000 N !
+FUNCTION GALHCP 298.15 +5481-1.8*T+GHSERAL; 6000 N !
+
+$ --- FE ---
+FUNCTION GHSERFE 298.15
+    +1225.7+124.134*T-23.5143*T*LN(T)
+    -0.00439752*T**2-5.8927E-08*T**3+77359*T**(-1); 1811 Y
+    -25383.581+299.31255*T-46*T*LN(T)+2.29603E+31*T**(-9); 6000 N !
+
+FUNCTION GHSERFE_L 298.15
+    +12040.17-6.55843*T-3.6751551E-21*T**7+GHSERFE; 1811 Y
+    -10838.83+291.302*T-46*T*LN(T); 6000 N !
+
+FUNCTION GFEFCC 298.15 -236.7+132.416*T-24.6643*T*LN(T)
+    -0.00375752*T**2-5.8927E-08*T**3+77359*T**(-1); 1811 Y
+    -27097.3963+300.252559*T-46*T*LN(T)+2.78854E+31*T**(-9); 6000 N !
+
+FUNCTION GFEHCP 298.15 -2480.08+136.725*T-24.6643*T*LN(T)
+    -0.00375752*T**2-5.8927E-08*T**3+77359*T**(-1); 1811 Y
+    -29340.776+304.561559*T-46*T*LN(T)+2.78854E+31*T**(-9); 6000 N !
+
+$ --- SI ---
+FUNCTION GHSERSI 298.15
+    -8162.609+137.236859*T-22.8317533*T*LN(T)
+    -0.001912904*T**2-3.552E-09*T**3+176667*T**(-1); 1687 Y
+    -9457.642+167.281367*T-27.196*T*LN(T)-4.20369E+30*T**(-9); 3600 N !
+
+FUNCTION GHSERSI_L 298.15
+    +50696.36-30.099439*T+2.0931E-21*T**7+GHSERSI; 1687 Y
+    +49828.165-29.559068*T+4.20369E+30*T**(-9)+GHSERSI; 3600 N !
+
+FUNCTION GSIBCC 298.15 +47000-22.5*T+GHSERSI; 6000 N !
+FUNCTION GSIFCC 298.15 +51000-21.8*T+GHSERSI; 6000 N !
+FUNCTION GSIHCP 298.15 +49200-20.5*T+GHSERSI; 6000 N !
+
+$ ==========================================================================
+$ PHASE DEFINITIONS
+$ ==========================================================================
+
+TYPE_DEFINITION % SEQ *!
+DEFINE_SYSTEM_DEFAULT ELEMENT 2 !
+DEFAULT_COMMAND DEF_SYS_ELEMENT VA !
+
+$ --- LIQUID ---
+PHASE LIQUID:L % 1 1.0 !
+CONSTITUENT LIQUID:L : AL,FE,SI : !
+
+$ --- FCC_A1 (Al-rich solid solution) ---
+PHASE FCC_A1 % 1 1.0 !
+CONSTITUENT FCC_A1 : AL,FE,SI : !
+
+$ --- BCC_A2 (Fe-rich solid solution) ---
+PHASE BCC_A2 % 1 1.0 !
+CONSTITUENT BCC_A2 : AL,FE,SI : !
+
+$ --- DIAMOND_A4 (Si) ---
+PHASE DIAMOND_A4 % 1 1.0 !
+CONSTITUENT DIAMOND_A4 : AL,SI : !
+
+$ --- AL13FE4 (Al3Fe, theta phase) ---
+PHASE AL13FE4 % 2 0.6275 0.3725 !
+CONSTITUENT AL13FE4 : AL : AL,FE,SI : !
+
+$ --- AL5FE2 ---
+PHASE AL5FE2 % 2 5.0 2.0 !
+CONSTITUENT AL5FE2 : AL : FE : !
+
+$ --- AL2FE ---
+PHASE AL2FE % 2 2.0 1.0 !
+CONSTITUENT AL2FE : AL : FE : !
+
+$ --- AL5FE4 (tau, epsilon in some notations) ---
+$ Not included - forms at higher Fe content
+
+$ --- AL8FE2SI (alpha - hexagonal) ---
+PHASE AL8FE2SI % 3 8.0 2.0 1.0 !
+CONSTITUENT AL8FE2SI : AL : FE : SI : !
+
+$ --- AL9FE2SI2 (tau5) ---
+PHASE AL9FE2SI2 % 3 9.0 2.0 2.0 !
+CONSTITUENT AL9FE2SI2 : AL : FE : SI : !
+
+$ --- AL3FE_SI (beta - Al4.5FeSi, monoclinic) ---
+PHASE AL3FESI % 3 12.0 3.0 2.0 !
+CONSTITUENT AL3FESI : AL : FE : SI : !
+
+$ ==========================================================================
+$ PARAMETERS - LIQUID
+$ ==========================================================================
+
+PARAMETER G(LIQUID,AL;0) 298.15 +GHSERAL_L; 6000 N !
+PARAMETER G(LIQUID,FE;0) 298.15 +GHSERFE_L; 6000 N !
+PARAMETER G(LIQUID,SI;0) 298.15 +GHSERSI_L; 6000 N !
+
+$ Al-Fe liquid (Seiersten, COST 507)
+PARAMETER G(LIQUID,AL,FE;0) 298.15 -91976.5+22.1418*T; 6000 N !
+PARAMETER G(LIQUID,AL,FE;1) 298.15 -5672.58+4.8728*T; 6000 N !
+PARAMETER G(LIQUID,AL,FE;2) 298.15 +121.9; 6000 N !
+
+$ Al-Si liquid (COST 507)
+PARAMETER G(LIQUID,AL,SI;0) 298.15 -11655.93-0.92934*T; 6000 N !
+PARAMETER G(LIQUID,AL,SI;1) 298.15 -2873.45+0.2945*T; 6000 N !
+PARAMETER G(LIQUID,AL,SI;2) 298.15 +2520; 6000 N !
+
+$ Fe-Si liquid (Lacaze & Sundman)
+PARAMETER G(LIQUID,FE,SI;0) 298.15 -164435+41.97*T; 6000 N !
+PARAMETER G(LIQUID,FE,SI;1) 298.15 -21.523+7.348*T; 6000 N !
+PARAMETER G(LIQUID,FE,SI;2) 298.15 +25730-8.235*T; 6000 N !
+
+$ Al-Fe-Si liquid ternary interaction (Du et al.)
+PARAMETER G(LIQUID,AL,FE,SI;0) 298.15 -105000+30*T; 6000 N !
+PARAMETER G(LIQUID,AL,FE,SI;1) 298.15 -40000; 6000 N !
+PARAMETER G(LIQUID,AL,FE,SI;2) 298.15 +60000; 6000 N !
+
+$ ==========================================================================
+$ PARAMETERS - FCC_A1
+$ ==========================================================================
+
+PARAMETER G(FCC_A1,AL;0) 298.15 +GHSERAL; 6000 N !
+PARAMETER G(FCC_A1,FE;0) 298.15 +GFEFCC; 6000 N !
+PARAMETER G(FCC_A1,SI;0) 298.15 +GSIFCC; 6000 N !
+
+$ Al-Fe FCC
+PARAMETER G(FCC_A1,AL,FE;0) 298.15 -76066.1+18.6758*T; 6000 N !
+PARAMETER G(FCC_A1,AL,FE;1) 298.15 +21167.4+1.3398*T; 6000 N !
+
+$ Al-Si FCC
+PARAMETER G(FCC_A1,AL,SI;0) 298.15 -3423.91-0.09584*T; 6000 N !
+PARAMETER G(FCC_A1,AL,SI;1) 298.15 -1894+0.6*T; 6000 N !
+
+$ Fe-Si FCC
+PARAMETER G(FCC_A1,FE,SI;0) 298.15 -125248+41.116*T; 6000 N !
+PARAMETER G(FCC_A1,FE,SI;1) 298.15 -142708+58.0*T; 6000 N !
+
+$ ==========================================================================
+$ PARAMETERS - BCC_A2
+$ ==========================================================================
+
+PARAMETER G(BCC_A2,AL;0) 298.15 +GALBCC; 6000 N !
+PARAMETER G(BCC_A2,FE;0) 298.15 +GHSERFE; 6000 N !
+PARAMETER G(BCC_A2,SI;0) 298.15 +GSIBCC; 6000 N !
+
+$ Al-Fe BCC
+PARAMETER G(BCC_A2,AL,FE;0) 298.15 -122960+31.9888*T; 6000 N !
+PARAMETER G(BCC_A2,AL,FE;1) 298.15 +2945.2; 6000 N !
+
+$ Fe-Si BCC
+PARAMETER G(BCC_A2,FE,SI;0) 298.15 -153138+46.48*T; 6000 N !
+PARAMETER G(BCC_A2,FE,SI;1) 298.15 -92352+42.84*T; 6000 N !
+
+$ ==========================================================================
+$ PARAMETERS - DIAMOND_A4
+$ ==========================================================================
+
+PARAMETER G(DIAMOND_A4,SI;0) 298.15 +GHSERSI; 6000 N !
+PARAMETER G(DIAMOND_A4,AL;0) 298.15 +30*T+GHSERAL; 6000 N !
+
+$ ==========================================================================
+$ PARAMETERS - AL13FE4 (Al3Fe type, monoclinic)
+$ ==========================================================================
+
+PARAMETER G(AL13FE4,AL:AL;0) 298.15 +GHSERAL; 6000 N !
+PARAMETER G(AL13FE4,AL:FE;0) 298.15
+    +0.6275*GHSERAL+0.3725*GHSERFE-30714.4+7.44*T; 6000 N !
+PARAMETER G(AL13FE4,AL:SI;0) 298.15
+    +0.6275*GHSERAL+0.3725*GHSERSI+5000; 6000 N !
+PARAMETER G(AL13FE4,AL:FE,SI;0) 298.15 -20000; 6000 N !
+
+$ ==========================================================================
+$ PARAMETERS - AL5FE2
+$ ==========================================================================
+
+PARAMETER G(AL5FE2,AL:FE;0) 298.15
+    +5*GHSERAL+2*GHSERFE-228915+48.99*T; 6000 N !
+
+$ ==========================================================================
+$ PARAMETERS - AL2FE
+$ ==========================================================================
+
+PARAMETER G(AL2FE,AL:FE;0) 298.15
+    +2*GHSERAL+GHSERFE-104700+22*T; 6000 N !
+
+$ ==========================================================================
+$ PARAMETERS - AL8FE2SI (alpha-AlFeSi)
+$ ==========================================================================
+
+PARAMETER G(AL8FE2SI,AL:FE:SI;0) 298.15
+    +8*GHSERAL+2*GHSERFE+GHSERSI-279000+56*T; 6000 N !
+
+$ ==========================================================================
+$ PARAMETERS - AL9FE2SI2
+$ ==========================================================================
+
+PARAMETER G(AL9FE2SI2,AL:FE:SI;0) 298.15
+    +9*GHSERAL+2*GHSERFE+2*GHSERSI-340000+72*T; 6000 N !
+
+$ ==========================================================================
+$ PARAMETERS - AL3FESI (beta-AlFeSi, Al4.5FeSi type)
+$ ==========================================================================
+
+PARAMETER G(AL3FESI,AL:FE:SI;0) 298.15
+    +12*GHSERAL+3*GHSERFE+2*GHSERSI-410000+85*T; 6000 N !
+
+$ ==========================================================================
